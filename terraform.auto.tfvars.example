@@ -1,0 +1,24 @@
+# Copy this file to terraform.auto.tfvars to override the development defaults locally.
+
+aws_region = "ap-southeast-2"
+
+environment  = "development"
+project_name = "consumer-serverless"
+owner        = "platform-engineering"
+
+additional_tags = {
+  CostCenter = "sandbox"
+  Stack      = "serverless-demo"
+}
+
+lambda_source_path = "./lambda_src"
+lambda_runtime     = "python3.12"
+lambda_handler     = "index.handler"
+
+lambda_memory_size            = 256
+lambda_timeout                = 10
+lambda_log_retention_days     = 14
+lambda_url_authorization_type = "AWS_IAM"
+
+bucket_force_destroy                    = true
+dynamodb_point_in_time_recovery_enabled = false
